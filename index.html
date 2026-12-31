@@ -1,36 +1,478 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Discover who we are, our four principles, and how to contact us.">
-  <title>Our Brand | Who We Are</title>
+  <meta name="description" content="Learn about Nightline Greece, our listening principles, and how to contact us.">
+  <title>Nightline Greece | Who We Are</title>
+
   <style>
-    :root{--ink:#173c3d;--muted:#52676a;--green:#276653;--cream:#f7f8f5}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.7;background:white}
-    header{padding:20px max(6%,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;background:white}
-    .brand{font-size:21px;font-weight:bold;letter-spacing:-.5px}.brand span{color:var(--green)}nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:14px}
-    .hero{min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center;padding:75px 20px;background:linear-gradient(90deg,rgba(255,255,255,.68),rgba(255,255,255,.4)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover}
-    .hero-inner{max-width:720px}.eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:bold;color:var(--green)}h1{font-size:clamp(38px,6vw,64px);line-height:1.12;margin:18px 0 24px;letter-spacing:-2px}h2{font-size:clamp(30px,4vw,43px);line-height:1.2;letter-spacing:-1px;margin:12px 0 18px}p{color:var(--muted)}.hero p{font-size:19px;color:#294b4d}
-    section{padding:85px 6%}.container{max-width:1150px;margin:auto}.center{text-align:center}.intro{max-width:650px;margin:0 auto 55px}.intro p{font-size:17px}
-    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.card img{display:block;width:100%;height:235px;object-fit:cover;border-radius:4px}.card h3{font-size:22px;color:var(--green);margin:23px 0 10px}.card p{font-size:15px;margin:0}
-    .contact{background:var(--cream);text-align:center}.contact p{max-width:530px;margin:0 auto 26px}.email{display:inline-block;color:var(--green);font-weight:bold;font-size:18px;text-decoration:none;border-bottom:1px solid var(--green)}.email:hover{opacity:.7}
-    footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
-    @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.card img{height:220px}}@media(max-width:520px){header{padding:16px 5%}nav a{margin-left:12px;font-size:12px}.brand{font-size:17px}.cards{grid-template-columns:1fr}.card img{height:240px}section{padding:65px 6%}.hero{min-height:430px}}
+    :root {
+      --light-text: #eaeaeb;
+      --dark-text: #000000;
+      --dark-blue: #3e4a6c;
+      --light-blue: #b7bccc;
+      --divider: #eaeaeb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      background: var(--light-blue);
+    }
+
+    /* HEADER */
+    header {
+      padding: 20px max(6%, calc((100% - 1150px)/2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: #000;
+      border-bottom: 1px solid var(--divider);
+      color: var(--light-text);
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: -.5px;
+      color: var(--light-text);
+    }
+
+    .brand span {
+      color: var(--light-text);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+    }
+
+    nav a {
+      color: var(--light-text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* WHO WE ARE */
+    .hero {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 75px 6%;
+      background: var(--dark-blue);
+      color: var(--light-text);
+      text-align: left;
+    }
+
+    .hero-inner {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 850px;
+    }
+
+    .hero h1,
+    .hero p,
+    .hero .eyebrow {
+      color: var(--light-text);
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3.2vw, 43px);
+      line-height: 1.25;
+      letter-spacing: -.8px;
+      margin: 15px 0 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+    }
+
+    .hero-photo {
+      width: clamp(240px, 27vw, 360px);
+      height: 430px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* DIVIDER BETWEEN SECTIONS */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--divider);
+      border: none;
+      margin: 0;
+    }
+
+    /* GENERAL SECTION STYLING */
+    section {
+      padding: 85px 6%;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto 55px;
+    }
+
+    /* OUR SERVICES */
+    #principles {
+      background: var(--light-blue);
+      color: var(--dark-text);
+    }
+
+    #principles h2,
+    #principles h3,
+    #principles p,
+    #principles .eyebrow {
+      color: var(--dark-text);
+    }
+
+    .intro p {
+      font-size: 17px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin: 12px 0 18px;
+    }
+
+    .eyebrow {
+      font-size: 18px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      text-align: center;
+      min-width: 0;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin: 23px 0 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .crossed-image {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .crossed-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .crossed-image::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -25%;
+      width: 150%;
+      height: 8px;
+      background-color: black;
+      transform: translateY(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--dark-blue);
+      color: var(--light-text);
+      text-align: center;
+      border-top: 1px solid var(--divider);
+    }
+
+    .contact .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .contact h2,
+    .contact p,
+    .contact .eyebrow {
+      color: var(--light-text);
+    }
+
+    .contact p {
+      max-width: 530px;
+      margin: 0 auto 26px;
+    }
+
+    .email {
+      display: inline-block;
+      color: var(--light-text);
+      font-weight: bold;
+      font-size: 18px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--light-text);
+      overflow-wrap: anywhere;
+    }
+
+    .email:hover {
+      opacity: .7;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: var(--light-text);
+      background: #000;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 850px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card img,
+      .crossed-image {
+        height: 220px;
+      }
+
+      .hero {
+        gap: 22px;
+      }
+
+      .hero-photo {
+        width: 240px;
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 16px 5%;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+        padding: 60px 6%;
+      }
+
+      .hero-inner {
+        max-width: 100%;
+      }
+
+      .hero-photo {
+        width: min(75%, 300px);
+        height: 380px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        gap: 8px 12px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card img,
+      .crossed-image {
+        height: 240px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header><div class="brand">✦ <span>Our Brand</span></div><nav><a href="#about">Who We Are</a><a href="#principles">Our Principles</a><a href="#contact">Contact</a></nav></header>
+
+  <header>
+    <div class="brand">✦ <span>Nightline Greece</span></div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About Us</a>
+      <a href="#principles">Our Listening Principles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
   <main>
-    <section class="hero" id="about"><div class="hero-inner"><div class="eyebrow">Who We Are</div><h1>We're a small team with a big mission.</h1><p>We believe in creating simple, meaningful solutions that make a positive impact. Our goal is to help people, ideas and communities grow — together.</p></div></section>
-    <section id="principles"><div class="container"><div class="intro center"><div class="eyebrow">Our Service</div><h2>Built on four key principles</h2><p>Everything we do is guided by these four principles. They shape our decisions, our work and the value we bring.</p></div><div class="cards">
-      <article class="card"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=85" alt="Green plant growing in soil"><h3>01. Sustainability</h3><p>We care about the future. Our solutions are designed to be responsible, mindful and long-lasting.</p></article>
-      <article class="card"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85" alt="People working and connecting together"><h3>02. Collaboration</h3><p>We believe in the power of people. We work closely with our clients and partners to achieve better results.</p></article>
-      <article class="card"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=85" alt="Mountain peaks symbolizing ambition"><h3>03. Excellence</h3><p>We strive for quality in everything we do. It's not just a goal — it's our standard.</p></article>
-      <article class="card"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=85" alt="Bright creative workspace"><h3>04. Innovation</h3><p>We stay curious and open-minded. We look for better ways, new ideas and creative solutions.</p></article>
-    </div></div></section>
-    <section class="contact" id="contact"><div class="container"><div class="eyebrow">Get in Touch</div><h2>Contact us</h2><p>We'd love to hear from you. Whether you have a question, a project in mind or just want to say hello — feel free to reach out.</p><a class="email" href="mailto:hello@example.com">✉ hello@example.com</a></div></section>
+
+    <!-- WHO WE ARE -->
+    <section class="hero" id="about">
+      <div class="hero-inner">
+        <div class="eyebrow">Who We Are</div>
+
+        <h1>
+          Nightline is a non-profit organization providing peer-to-peer mental health support by and for university students through a night-time listening helpline.
+        </h1>
+
+        <p>
+          Feel like talking? Call us or send a message to us. We are here to listen to you!
+        </p>
+      </div>
+
+      <img class="hero-photo" src="images/hello.avif" alt="Nightline Greece">
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- OUR SERVICES -->
+    <section id="principles">
+      <div class="container">
+
+        <div class="intro center">
+          <div class="eyebrow">Our Service</div>
+
+          <h2>Built on four key principles</h2>
+
+          <p>
+            Our active listening service is based on four principles, creating a safe space for students to talk and feel heard.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <article class="card">
+            <img src="images/anonym.png" alt="Illustration representing anonymity">
+            <h3>01. Anonymity</h3>
+            <p>
+              We do not know who calls. You do not know who answers. We create a safe space where you can speak freely.
+            </p>
+          </article>
+
+          <article class="card">
+            <img src="images/confid.png" alt="Illustration representing confidentiality">
+            <h3>02. Confidentiality</h3>
+            <p>
+              We respect your privacy. Any detail you mention stays with us and is not shared with third parties. Your secrets remain secrets.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="crossed-image">
+              <img src="images/judge.png" alt="Illustration representing non-judgement">
+            </div>
+
+            <h3>03. Non-judgement</h3>
+
+            <p>
+              We do not judge you; neither negatively, nor positively. You can share whatever you want without worrying about it. You may express yourself fully.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="crossed-image">
+              <img src="images/direct.png" alt="Illustration representing non-directivity">
+            </div>
+
+            <h3>04. Non-directivity</h3>
+
+            <p>
+              We do not give you advice or suggest solutions. No one knows better than you what you should do in any situation of your life. We help you find your own solutions.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container">
+
+        <div class="eyebrow">Get in Touch</div>
+
+        <h2>Contact us</h2>
+
+        <p>
+          If you want to take part in this initiative by becoming a sponsor, a partner or a listening volunteer, reach out to this e-mail.
+        </p>
+
+        <a class="email" href="mailto:nightlinegreece@gmail.com">
+          ✉ nightlinegreece@gmail.com
+        </a>
+
+      </div>
+    </section>
+
   </main>
-  <footer>© 2026 Our Brand. All rights reserved.</footer>
+
+  <hr class="section-divider">
+  <footer>
+    © 2026 Nightline Greece. All rights reserved.
+  </footer>
+
 </body>
 </html>
